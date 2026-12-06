@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShoppingCart, Check, Star, ShieldCheck, Truck, BookOpen, Zap } from "lucide-react";
+import { ShoppingCart, Check, Star, ShieldCheck, Truck, BookOpen, Zap, ChevronLeft, ChevronRight } from "lucide-react";
 import Footer from "../components/Footer";
 
 export const metadata = {
@@ -155,8 +155,15 @@ export default function BuyPage() {
             </p>
           </div>
 
-          {/* Products Grid */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mb-14">
+          {/* Single Line Scrollable Products Row */}
+          <div
+            className="flex flex-nowrap gap-5 overflow-x-auto pb-8 pt-1 px-1 scroll-smooth items-stretch no-scrollbar"
+            style={{
+              scrollbarWidth: "none",
+              msOverflowStyle: "none",
+              WebkitOverflowScrolling: "touch",
+            }}
+          >
             {products.map((product) => {
               const whatsappUrl = `https://wa.me/919564866985?text=${encodeURIComponent(
                 `Hello Kite Robotics, I want to order the "${product.title}" (${product.price}). Please share delivery and payment details.`
@@ -165,7 +172,7 @@ export default function BuyPage() {
               return (
                 <div
                   key={product.title}
-                  className={`rounded-2xl border p-5 shadow-xl backdrop-blur-md relative flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 ${
+                  className={`rounded-2xl border p-5 shadow-xl backdrop-blur-md relative flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1.5 flex-shrink-0 w-[290px] sm:w-[310px] ${
                     product.popular ? "ring-2 ring-orange-500/50" : ""
                   }`}
                   style={{

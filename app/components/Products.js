@@ -11,7 +11,6 @@ import {
   BrainCircuit,
   ShoppingCart,
   ArrowRight,
-  Sparkles,
   Eye,
   CheckCircle2,
   X,
@@ -21,6 +20,8 @@ import {
   Zap,
   Star,
   Layers,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 /* =========================================================
@@ -643,6 +644,18 @@ export default function Products() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [inspectingProduct, setInspectingProduct] = useState(null);
 
+  const scrollContainerRef = useState(null);
+
+  const scrollLeft = () => {
+    const el = document.getElementById("products-scroll-row");
+    if (el) el.scrollBy({ left: -340, behavior: "smooth" });
+  };
+
+  const scrollRight = () => {
+    const el = document.getElementById("products-scroll-row");
+    if (el) el.scrollBy({ left: 340, behavior: "smooth" });
+  };
+
   const filteredProducts =
     selectedCategory === "all"
       ? products
@@ -651,7 +664,7 @@ export default function Products() {
   return (
     <section
       id="products"
-      className="relative px-4 pt-1 sm:pt-2 pb-16 sm:pb-24 md:px-8 overflow-hidden transition-colors duration-300 select-none"
+      className="relative px-4 py-5 sm:py-6 md:px-8 overflow-hidden transition-colors duration-300 select-none"
       style={{
         backgroundColor: "var(--background)",
         color: "var(--text-primary)",
@@ -671,18 +684,10 @@ export default function Products() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-6 sm:mb-8"
+          className="text-center mb-2"
         >
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 mb-3">
-            <Sparkles size={13} className="text-green-400" />
-            <span className="text-xs uppercase font-bold tracking-wider text-green-400">
-              Genuine Hardware &amp; Robotics Kits
-            </span>
-          </div>
-
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-black mb-1 sm:mb-2 tracking-tight flex justify-center items-center gap-2 sm:gap-3"
+            className="text-3xl sm:text-4xl md:text-5xl font-black mb-1 tracking-tight flex justify-center items-center gap-2 sm:gap-3"
             style={{ color: "var(--text-primary)" }}
           >
             <span>Our</span>
@@ -692,15 +697,8 @@ export default function Products() {
             <span>Products</span>
           </h2>
 
-          <p
-            className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg font-light tracking-wide px-4 leading-relaxed"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            Production-grade microcontrollers, autonomous 4WD rover chassis, cloud IoT stations, and on-device AI vision modules.
-          </p>
-
-          {/* Interactive Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-5 px-2">
+          {/* Interactive Filter Pills + Inline Scroll Arrows */}
+          <div className="relative flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-2 px-2">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const count =
@@ -741,13 +739,47 @@ export default function Products() {
                 </button>
               );
             })}
+
+            <div className="hidden md:flex items-center gap-1.5 md:absolute md:right-1">
+              <button
+                type="button"
+                onClick={scrollLeft}
+                aria-label="Scroll left"
+                className="w-8 h-8 rounded-full border flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm"
+                style={{
+                  backgroundColor: "var(--card-bg)",
+                  borderColor: "var(--card-border)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={scrollRight}
+                aria-label="Scroll right"
+                className="w-8 h-8 rounded-full border flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm"
+                style={{
+                  backgroundColor: "var(--card-bg)",
+                  borderColor: "var(--card-border)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
           </div>
         </motion.div>
 
-        {/* Products Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 md:gap-6 items-stretch"
+        {/* Horizontal Single-Line Scrollable Products Row */}
+        <div
+          id="products-scroll-row"
+          className="flex flex-nowrap gap-5 md:gap-6 overflow-x-auto pb-2 px-1 scroll-smooth items-stretch no-scrollbar"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            WebkitOverflowScrolling: "touch",
+          }}
         >
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product, idx) => (
@@ -762,7 +794,7 @@ export default function Products() {
                   delay: idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group relative flex flex-col rounded-2xl overflow-hidden transition-all duration-300 border backdrop-blur-md"
+                className="group relative flex flex-col rounded-2xl overflow-hidden transition-all duration-300 border backdrop-blur-md flex-shrink-0 w-[290px] sm:w-[320px]"
                 style={{
                   backgroundColor: "color-mix(in srgb, var(--card-bg) 92%, transparent)",
                   borderColor: "color-mix(in srgb, var(--card-border) 80%, transparent)",
@@ -872,10 +904,10 @@ export default function Products() {
               </motion.article>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {/* Trust Badges Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 p-4 sm:p-5 rounded-2xl border" style={{
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-5 p-3.5 sm:p-4 rounded-2xl border" style={{
           backgroundColor: "color-mix(in srgb, var(--card-bg) 60%, transparent)",
           borderColor: "var(--card-border)",
         }}>

@@ -16,8 +16,16 @@ const ecosystemTools = [
     href: "https://roboticskite.github.io/Kite_robotics_ai_projects/finger-fun-count.html",
   },
   {
-    name: "People AI",
-    href: "https://roboticskite.github.io/Kite_robotics_ai_projects/people_counter.html",
+    name: "Smart Home",
+    href: "https://roboticskite.github.io/Kite_robotics_ai_projects/smart_home_gesture_control%20(3).html",
+  },
+  {
+    name: "Calculator",
+    href: "https://roboticskite.github.io/Kite_robotics_ai_projects/virtual_calculator.html",
+  },
+  {
+    name: "Smart Car",
+    href: "https://roboticskite.github.io/Kite_robotics_ai_projects/virtual_car_drive%20(2).html",
   },
 ];
 

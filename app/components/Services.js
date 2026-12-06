@@ -13,7 +13,8 @@ import {
   Microscope,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 /* =========================================================
@@ -154,7 +155,7 @@ function ServiceCard({ service, index }) {
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col rounded-2xl overflow-hidden transition-all duration-300"
+      className="group relative flex flex-col rounded-2xl overflow-hidden transition-all duration-300 flex-shrink-0 w-[235px] sm:w-[250px]"
       style={{
         backgroundColor: "color-mix(in srgb, var(--card-bg) 92%, transparent)",
         borderColor: isHovered
@@ -188,11 +189,11 @@ function ServiceCard({ service, index }) {
         }}
       />
 
-      <div className="relative p-6 sm:p-7 flex flex-col flex-1 z-10">
+      <div className="relative p-4 flex flex-col flex-1 z-10">
         {/* Header: Meta Badge + Index Number */}
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-3">
           <span
-            className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full border transition-colors duration-300"
+            className="text-[9px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full border transition-colors duration-300"
             style={{
               borderColor: `${service.accent}50`,
               backgroundColor: `${service.accent}15`,
@@ -202,7 +203,7 @@ function ServiceCard({ service, index }) {
             {service.badge}
           </span>
           <span
-            className="font-mono text-xs font-bold tracking-wider transition-colors duration-300"
+            className="font-mono text-[11px] font-bold tracking-wider transition-colors duration-300"
             style={{
               color: isHovered ? service.accent : "var(--text-muted)",
             }}
@@ -212,9 +213,9 @@ function ServiceCard({ service, index }) {
         </div>
 
         {/* Icon & Title */}
-        <div className="flex items-start gap-4 mb-4">
+        <div className="flex items-center gap-3 mb-2.5">
           <div
-            className="w-13 h-13 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300 shadow-sm"
+            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-300 shadow-sm"
             style={{
               backgroundColor: `${service.accent}12`,
               borderColor: isHovered ? service.accent : `${service.accent}35`,
@@ -223,16 +224,16 @@ function ServiceCard({ service, index }) {
             }}
           >
             <IconComponent
-              size={26}
+              size={20}
               style={{
                 color: service.accent,
               }}
             />
           </div>
 
-          <div className="flex-1 min-w-0 pt-1">
+          <div className="flex-1 min-w-0">
             <h3
-              className="text-lg sm:text-xl font-bold tracking-tight leading-snug transition-colors duration-300"
+              className="text-sm sm:text-base font-bold tracking-tight leading-snug transition-colors duration-300"
               style={{
                 color: "var(--text-primary)",
               }}
@@ -244,7 +245,7 @@ function ServiceCard({ service, index }) {
 
         {/* Description */}
         <p
-          className="text-[13px] sm:text-sm font-normal leading-relaxed mb-6"
+          className="text-xs font-normal leading-snug mb-3.5 line-clamp-3"
           style={{
             color: "var(--text-secondary)",
           }}
@@ -253,11 +254,11 @@ function ServiceCard({ service, index }) {
         </p>
 
         {/* Key Deliverables Chips */}
-        <div className="flex flex-wrap gap-1.5 mb-6 mt-auto">
+        <div className="flex flex-wrap gap-1 mb-4 mt-auto">
           {service.deliverables.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-md border transition-all duration-200"
+              className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md border transition-all duration-200"
               style={{
                 backgroundColor: "color-mix(in srgb, var(--surface) 60%, transparent)",
                 borderColor: "color-mix(in srgb, var(--card-border) 60%, transparent)",
@@ -265,7 +266,7 @@ function ServiceCard({ service, index }) {
               }}
             >
               <CheckCircle2
-                size={11}
+                size={10}
                 className="shrink-0"
                 style={{ color: service.accent }}
               />
@@ -275,13 +276,13 @@ function ServiceCard({ service, index }) {
         </div>
 
         {/* Footer: Action Button */}
-        <div className="pt-4 border-t" style={{ borderColor: "color-mix(in srgb, var(--card-border) 40%, transparent)" }}>
+        <div className="pt-3 border-t" style={{ borderColor: "color-mix(in srgb, var(--card-border) 40%, transparent)" }}>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Inquire about ${service.title}`}
-            className="group/btn relative w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase border transition-all duration-300"
+            className="group/btn relative w-full inline-flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-semibold tracking-wider uppercase border transition-all duration-300"
             style={{
               backgroundColor: isHovered
                 ? `${service.accent}18`
@@ -292,13 +293,13 @@ function ServiceCard({ service, index }) {
           >
             <span>Inquire Now</span>
             <div
-              className="w-6 h-6 rounded-lg flex items-center justify-center transition-all duration-300 group-hover/btn:translate-x-1"
+              className="w-5 h-5 rounded-lg flex items-center justify-center transition-all duration-300 group-hover/btn:translate-x-1"
               style={{
                 backgroundColor: isHovered ? service.accent : "color-mix(in srgb, var(--card-bg) 80%, transparent)",
                 color: isHovered ? "#FFFFFF" : "var(--text-secondary)",
               }}
             >
-              <ArrowRight size={13} />
+              <ArrowRight size={12} />
             </div>
           </a>
         </div>
@@ -314,6 +315,16 @@ function ServiceCard({ service, index }) {
 export default function Services() {
   const [selectedCategory, setSelectedCategory] = useState("all");
 
+  const scrollLeft = () => {
+    const el = document.getElementById("services-scroll-row");
+    if (el) el.scrollBy({ left: -270, behavior: "smooth" });
+  };
+
+  const scrollRight = () => {
+    const el = document.getElementById("services-scroll-row");
+    if (el) el.scrollBy({ left: 270, behavior: "smooth" });
+  };
+
   const filteredServices =
     selectedCategory === "all"
       ? services
@@ -322,7 +333,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative px-4 pt-1 sm:pt-2 pb-14 sm:pb-20 md:px-8 overflow-hidden transition-colors duration-300 select-none"
+      className="relative px-4 py-5 sm:py-6 md:px-8 overflow-hidden transition-colors duration-300 select-none"
       style={{
         backgroundColor: "var(--background)",
       }}
@@ -360,18 +371,10 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-6 sm:mb-8"
+          className="text-center mb-2"
         >
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-orange-500/30 bg-orange-500/10 mb-3">
-            <Sparkles size={13} className="text-orange-400" />
-            <span className="text-xs uppercase font-bold tracking-wider text-orange-400">
-              Future-Ready STEM Solutions
-            </span>
-          </div>
-
           <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-black mb-1 sm:mb-2 tracking-tight flex justify-center items-center gap-2 sm:gap-3"
+            className="text-3xl sm:text-4xl md:text-5xl font-black mb-1 tracking-tight flex justify-center items-center gap-2 sm:gap-3"
             style={{
               color: "var(--text-primary)",
             }}
@@ -382,8 +385,8 @@ export default function Services() {
             </span>
           </h2>
 
-          {/* Interactive Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-5 px-2">
+          {/* Interactive Filter Pills + Inline Scroll Arrows */}
+          <div className="relative flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-2 px-2">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const count =
@@ -424,13 +427,47 @@ export default function Services() {
                 </button>
               );
             })}
+
+            <div className="hidden md:flex items-center gap-1.5 md:absolute md:right-1">
+              <button
+                type="button"
+                onClick={scrollLeft}
+                aria-label="Scroll left"
+                className="w-8 h-8 rounded-full border flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm"
+                style={{
+                  backgroundColor: "var(--card-bg)",
+                  borderColor: "var(--card-border)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={scrollRight}
+                aria-label="Scroll right"
+                className="w-8 h-8 rounded-full border flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-sm"
+                style={{
+                  backgroundColor: "var(--card-bg)",
+                  borderColor: "var(--card-border)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
           </div>
         </motion.div>
 
-        {/* Services Cards Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7 items-stretch"
+        {/* Services Cards Single-Line Horizontal Row */}
+        <div
+          id="services-scroll-row"
+          className="flex flex-nowrap gap-4 overflow-x-auto pb-2 px-1 scroll-smooth items-stretch no-scrollbar"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            WebkitOverflowScrolling: "touch",
+          }}
         >
           <AnimatePresence mode="popLayout">
             {filteredServices.map((service, i) => (
@@ -441,7 +478,7 @@ export default function Services() {
               />
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -57,7 +57,7 @@ export default function AskKite() {
       setMessages((prev) => [
         ...prev, 
         { 
-          text: "⚠️ KMS-AI is currently unavailable. Please connect with our team at info@kiterobotics.in or call +91 9564866985.", 
+          text: "⚠️ KMS-AI is currently unavailable. Please connect with our team at contact.kiterobotics@gmail.com or call +91 9564866985, +91 8101208581.", 
           sender: "bot", 
           isError: true 
         }
@@ -162,15 +162,20 @@ export default function AskKite() {
                       <div className="flex flex-col gap-3">
                         <p>{msg.text.split("Please")[0]}</p>
                         <div className="flex flex-col gap-2 mt-2 pt-2 border-t border-white/10 text-xs">
-                          <a href="mailto:info@kiterobotics.in" className="flex items-center gap-2 text-orange-400 hover:underline">
-                            <Mail size={14} /> info@kiterobotics.in
+                          <a href="mailto:contact.kiterobotics@gmail.com" className="flex items-center gap-2 text-orange-400 hover:underline whitespace-nowrap">
+                            <Mail size={14} /> contact.kiterobotics@gmail.com
                           </a>
-                          <a href="tel:+919564866985" className="flex items-center gap-2 text-green-400 hover:underline">
-                            <Phone size={14} /> +91 95648 66985
-                          </a>
+                          <div className="flex flex-col gap-1 text-green-400">
+                            <a href="tel:+919564866985" className="flex items-center gap-2 hover:underline">
+                              <Phone size={14} /> +91 9564866985
+                            </a>
+                            <a href="tel:+918101208581" className="flex items-center gap-2 hover:underline pl-[22px]">
+                              +91 8101208581
+                            </a>
+                          </div>
                         </div>
                         <button 
-                          onClick={() => window.location.href = "mailto:info@kiterobotics.in"}
+                          onClick={() => window.location.href = "mailto:contact.kiterobotics@gmail.com"}
                           className="mt-2 w-full py-2 bg-gradient-to-r from-orange-500 to-green-600 text-white font-semibold rounded-lg flex items-center justify-center gap-2 text-xs transition-all shadow-md cursor-pointer"
                         >
                           <ExternalLink size={14} /> Connect With Mentors

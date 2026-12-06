@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { KiteConstellation, KiteConceptCard, CONCEPTS } from "./KitePlan360";
 
 function AnimatedCounter({ end, duration = 2200, suffix = "+" }) {
@@ -126,60 +125,11 @@ export default function About() {
             setIsHovering={setIsHovering}
           />
 
-          {/* 🌟 Button Line: Join Network + DPIIT Certificate + Searching Funding */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mt-2">
-            {/* Join Network Button */}
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white font-bold tracking-wider uppercase text-xs shadow-md transition-all duration-300 relative overflow-hidden group cursor-pointer"
-              style={{
-                background: 'linear-gradient(135deg, #FF7A00 0%, #22C55E 100%)',
-                boxShadow: '0 4px 16px rgba(255, 122, 0, 0.25)'
-              }}
-            >
-              <span>Join Network</span>
-              <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-            </motion.a>
-
-            {/* DPIIT Certificate Button */}
-            <a
-              href="https://recognition-be.startupindia.gov.in/s3/download/document/RECOGNITION_CERTIFICATE/76916f6a-7dbc-41bc-a327-b06389894b73.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border font-bold rounded-xl text-xs tracking-wider uppercase hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 text-center cursor-pointer backdrop-blur-sm shadow-sm"
-              style={{
-                borderColor: 'var(--primary-accent)',
-                color: 'var(--text-primary)',
-                backgroundColor: 'var(--card-bg)'
-              }}
-            >
-              <span>DPIIT Certificate</span>
-            </a>
-
-            {/* Searching Funding Button */}
-            <a
-              href="https://wa.me/919564866985"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border font-bold rounded-xl text-xs tracking-wider uppercase hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 text-center cursor-pointer backdrop-blur-sm shadow-sm"
-              style={{
-                borderColor: '#22C55E',
-                color: 'var(--text-primary)',
-                backgroundColor: 'var(--card-bg)'
-              }}
-            >
-              <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-              <span>Searching Funding</span>
-            </a>
-          </div>
-
           {/* 🌟 Animated Stats Counter Row (Automatically increases from 0 to target) */}
           <div className="grid grid-cols-4 gap-2 pt-2.5 mt-2.5 border-t border-white/10 w-full">
             <div className="flex flex-col text-center lg:text-left">
               <span className="text-lg sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500 font-mono">
-                <AnimatedCounter end={4} suffix="+" />
+                <AnimatedCounter end={10} suffix="+" />
               </span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold leading-tight">
                 IITs Trainer
@@ -188,7 +138,7 @@ export default function About() {
 
             <div className="flex flex-col text-center lg:text-left">
               <span className="text-lg sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500 font-mono">
-                <AnimatedCounter end={10000} suffix="+" />
+                <AnimatedCounter end={20000} suffix="+" />
               </span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold leading-tight">
                 Students
@@ -197,7 +147,7 @@ export default function About() {
 
             <div className="flex flex-col text-center lg:text-left">
               <span className="text-lg sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-mono">
-                <AnimatedCounter end={5} suffix="+" />
+                <AnimatedCounter end={10} suffix="+" />
               </span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold leading-tight">
                 School
@@ -206,7 +156,7 @@ export default function About() {
 
             <div className="flex flex-col text-center lg:text-left">
               <span className="text-lg sm:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 font-mono">
-                <AnimatedCounter end={19846} suffix="+" />
+                <AnimatedCounter end={120000} suffix="+" />
               </span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-400 font-semibold leading-tight">
                 Visitors

@@ -131,6 +131,7 @@ export default function Navbar() {
     { label: "about", href: "/#about", type: "page" },
     { label: "services", href: "/#services", type: "page" },
     { label: "products", href: "/#products", type: "page" },
+    { label: "knowledge", href: "/knowledge", type: "page" },
     { label: "blog", href: "/blog", type: "page" },
     { label: "buy", href: "/buy", type: "page" },
     { label: "careers", href: "https://kiterobotic-career.vercel.app/careers", type: "external" },
